@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas-blue: #e4f0ff;
+  --color-canvas-teal: #e6faf6;
+  --color-ink-navy: #0a1633;
+  --color-ink-charcoal: #1e293b;
+  --color-uni-600: #2563eb;
+  --color-uni-700: #1d4ed8;
+  --color-teal-600: #0d9488;
+}
+
+:root {
+  color-scheme: light;
+  accent-color: #0d9488;
+  --cf-scrollbar-track: #e6f1fe;
+  --cf-scrollbar-thumb: #7aa7dc;
+  scrollbar-color: var(--cf-scrollbar-thumb) var(--cf-scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--cf-scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--cf-scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid var(--cf-scrollbar-track);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: #e4f0ff;
+  color: #0a1633;
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rich vibrant sky-blue, royal-blue & teal ambient glass canvas */
+.cf-canvas-bg {
+  background-color: #e2effe;
+  background-image:
+    radial-gradient(ellipse 66% 52% at 6% 0%, rgba(56, 189, 248, 0.36), transparent 62%),
+    radial-gradient(ellipse 54% 48% at 96% 6%, rgba(20, 184, 166, 0.24), transparent 62%),
+    radial-gradient(ellipse 62% 52% at 72% 100%, rgba(37, 99, 235, 0.2), transparent 66%),
+    radial-gradient(ellipse 46% 42% at 24% 88%, rgba(251, 244, 224, 0.72), transparent 64%);
+}
+
+/* Large floating white frosted application container */
+.cf-floating-frame {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(241, 248, 255, 0.76) 55%,
+    rgba(236, 252, 249, 0.74) 100%
+  );
+  backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 30px 76px -22px rgba(29, 78, 216, 0.22),
+    0 12px 32px -12px rgba(13, 148, 136, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Floating white sidebar */
+.cf-glass-sidebar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(244, 250, 255, 0.92) 60%,
+    rgba(238, 252, 250, 0.9) 100%
+  );
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(125, 179, 240, 0.5);
+  box-shadow:
+    0 22px 48px -20px rgba(29, 78, 216, 0.2),
+    0 6px 18px -8px rgba(13, 148, 136, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Layered translucent glass cards */
+.cf-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 250, 255, 0.89) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(134, 178, 232, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 16px 36px -18px rgba(29, 78, 216, 0.18),
+    0 4px 12px -4px rgba(13, 148, 136, 0.08);
+}
+
+/* Distinct subtle coloured glass section surfaces */
+.cf-surface-blue {
+  background: linear-gradient(145deg, rgba(239, 246, 255, 0.94) 0%, rgba(219, 234, 254, 0.82) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 16px 34px -18px rgba(37, 99, 235, 0.22);
+}
+
+.cf-surface-teal {
+  background: linear-gradient(145deg, rgba(240, 253, 250, 0.95) 0%, rgba(204, 251, 241, 0.72) 100%);
+  border: 1px solid rgba(45, 212, 191, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 16px 34px -18px rgba(13, 148, 136, 0.2);
+}
+
+.cf-surface-emerald {
+  background: linear-gradient(145deg, rgba(236, 253, 245, 0.95) 0%, rgba(209, 250, 229, 0.76) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 30px -16px rgba(5, 150, 105, 0.18);
+}
+
+.cf-surface-amber {
+  background: linear-gradient(145deg, rgba(255, 251, 235, 0.96) 0%, rgba(254, 243, 199, 0.76) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 30px -16px rgba(217, 119, 6, 0.16);
+}
+
+.cf-card-interactive {
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.cf-card-interactive:hover {
+  transform: translateY(-1px);
+  border-color: rgba(13, 148, 136, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 22px 42px -16px rgba(29, 78, 216, 0.24),
+    0 6px 16px -6px rgba(13, 148, 136, 0.18);
+}
+
+.cf-btn-primary {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 52%, #0d9488 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -10px rgba(29, 78, 216, 0.55);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.cf-btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 14px 28px -10px rgba(13, 148, 136, 0.5);
+}
+
+.cf-btn-teal {
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 22px -10px rgba(13, 148, 136, 0.5);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.cf-btn-teal:hover {
+  filter: brightness(1.07);
+}
+
+/* Native <dialog> modal scroll containment & backdrop */
+dialog.cf-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  max-width: min(94vw, 44rem);
+  width: 100%;
+  max-height: min(90dvh, 52rem);
+  overflow: visible;
+}
+
+dialog.cf-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.cf-dialog::backdrop {
+  background: rgba(10, 22, 51, 0.36);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.cf-dialog[open] {
+  animation: cf-dialog-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cf-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Crisp glass form controls + post-interaction validation (:user-invalid) */
+.cf-input {
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  color: #0a1633;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.cf-input::placeholder {
+  color: #64748b;
+}
+
+.cf-input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+}
+
+.cf-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #e11d48;
+  background-color: #fff1f2;
+}
+
+.cf-input:is(:user-invalid, .user-invalid-fallback):focus {
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.18);
+}
+
+.cf-field-error {
+  display: none;
+}
+
+.cf-input:is(:user-invalid, .user-invalid-fallback) + .cf-field-error,
+.cf-input:is(:user-invalid, .user-invalid-fallback) ~ .cf-field-error {
+  display: flex;
+}
+
+/* Screen-reader only utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Responsive table wrapper */
+.cf-table-region {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.cf-table-region:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+
+@keyframes cf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cf-animate-in {
+  animation: cf-fade-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
